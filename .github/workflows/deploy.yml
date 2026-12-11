@@ -57,9 +57,12 @@ jobs:
 
   preview:
     needs: validate
+    # Fork PRs get a read-only GITHUB_TOKEN, so they can't push to gh-pages or comment;
+    # skip the preview for them instead of failing. Validation still runs.
     if: |
       always() &&
       github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
       (needs.validate.result == 'success' || github.event.action == 'closed')
     concurrency:
       group: preview-${{ github.event.number }}
