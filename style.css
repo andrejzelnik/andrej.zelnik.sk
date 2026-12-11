@@ -96,3 +96,19 @@ h1 {
   main { padding: 2rem 1rem; }
   .icon-link { padding: 0.6rem; }
 }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #111;
+    color: #eee;
+  }
+
+  .handle {
+    color: #9b9b9b;
+  }
+
+  /* Icons are <img>, so currentColor can't reach them; invert black strokes to white. */
+  .icon-link img {
+    filter: invert(1);
+  }
+}
