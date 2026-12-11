@@ -10,18 +10,18 @@ A plain HTML/CSS personal landing page for [andrej.zelnik.sk](https://andrej.zel
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which validates the HTML/CSS and then mirrors the site files onto the `gh-pages` branch with a plain-git step (`rsync --delete`): files deleted from the repo disappear from the live site, while `pr-preview/` is left alone. Pull requests get a preview deployed to `pr-preview/pr-N/` on the same branch (skipped for fork PRs). Repo-only files (`.github/`, `CLAUDE.md`, `README.md`, …) are listed in `.github/deploy-exclude.txt`, which both jobs read; add any new non-site file there. Previews also leave out `CNAME`, because the preview action never deletes CNAME files. The custom domain is set by `CNAME`. There is no local build command — open `index.html` directly in a browser to preview.
 
-CI validates every `.html` and `.css` file with the W3C Nu HTML Checker (`vnu-jar` from npm, pinned by version and hash in `deploy.yml`; Dependabot doesn't update it, so bump it by hand). To run the same check locally (needs Java):
+CI validates every `.html` and `.css` file with the W3C Nu HTML Checker (`vnu-jar`, a CI-only tool; the site itself has no dependencies). Its version and integrity hash are pinned in `.github/validator/package-lock.json`, `npm ci` verifies them, and Dependabot opens a PR when a new version is out. To run the same check locally (needs Node and Java):
 
 ```bash
-(cd /tmp && npm pack vnu-jar@26.12.9 --silent && tar xzf vnu-jar-26.12.9.tgz)
-java -jar /tmp/package/build/dist/vnu.jar --errors-only --also-check-css --skip-non-html .
+npm ci --prefix .github/validator --ignore-scripts --no-audit --no-fund
+java -jar .github/validator/node_modules/vnu-jar/build/dist/vnu.jar --errors-only --also-check-css --skip-non-html .
 ```
 
 To enable deployment on a fresh fork, push to `main` once so the `gh-pages` branch exists, then go to **Settings → Pages → Source**, select **Deploy from a branch**, and pick `gh-pages` / root.
 
 ## Structure
 
-- `index.html` — the entire page; content and social links live here. The email link's `mailto:` address is written as HTML character references (`&#109;&#97;…`) to hide it from simple scrapers; to change it, re-encode the whole `mailto:…` string (e.g. `python3 -c "print(''.join(f'&#{ord(c)};' for c in 'mailto:new@example.com'))"`). A schema.org `Person` JSON-LD block in `<head>` repeats the name and social profile URLs for search engines: keep its `sameAs` list in sync with the social links (no email there, so it isn't exposed in plain text). It's a data block, not script, so the CSP needs no `script-src`
+- `index.html` — the entire page; content and social links live here. The email link's `mailto:` address is written as HTML character references (`&#109;&#97;…`) to hide it from simple scrapers; to change it, re-encode the whole `mailto:…` string (e.g. `python3 -c "print(''.join(f'&#{ord(c)};' for c in 'mailto:new@example.com'))"`). A schema.org `Person` JSON-LD block in `<head>` repeats the name and social profile URLs for search engines: keep its `sameAs` list in sync with the social links (no email there, so it isn't exposed in plain text). It's a data block, not script, so the CSP needs no `script-src`. Social links have no `title` attribute: the icon's `alt` already names the link, and a matching `title` makes some screen readers announce it twice
 - `404.html` — custom not-found page; GitHub Pages serves it for any missing URL at any depth, so unlike `index.html` it uses root-absolute paths (`/style.css`, `/favicon.svg`). Marked `noindex`. Styles for its back link (`.home-link`) live in `style.css`
 - `style.css` — all styles; fluid type scale via `font-size` at three breakpoints (default 95%, ≥800px 100%, ≥1400px 115%)
 - Dark mode — a `prefers-color-scheme: dark` block at the end of `style.css` (`#111` background, `#eee` text); icons are inverted with `filter: invert(1)` because SVGs loaded via `<img>` can't inherit `currentColor`
