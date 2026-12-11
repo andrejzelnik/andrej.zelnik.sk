@@ -1,0 +1,8 @@
+{
+  "name": "andrej-zelnik-sk-validator",
+  "private": true,
+  "description": "CI-only: pins the W3C Nu HTML Checker so Dependabot can update it. Not part of the website.",
+  "devDependencies": {
+    "vnu-jar": "26.12.9"
+  }
+}
