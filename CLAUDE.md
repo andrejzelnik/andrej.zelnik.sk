@@ -29,6 +29,7 @@ To enable deployment on a fresh fork, push to `main` once so the `gh-pages` bran
 - `og.png` — 1200×630 link-preview image referenced by the Open Graph / `twitter:card` tags (absolute URL, so previews always show the production image). It is a screenshot of the heading block scaled up (Inter, `#111` on white, `#88b04b` dot); if the heading, handle or tagline change, re-render it and keep it small (it's a 64-colour PNG, ~10 KB)
 - `favicon.svg` — the favicon modern browsers use: the Fugaz One "a" as an outlined path (no font needed) in white on a black tile with `rx="5"` in a 48×48 viewBox, matching the original favicon.io design (text "a", Fugaz One, size 125, white on black rounded)
 - `favicon.ico` — fallback for browsers without SVG favicon support (16/32/48px, from [favicon.io](https://favicon.io/favicon-generator/) with the settings above). Its `<link>` has `sizes="32x32"` so Chrome prefers the SVG
+- `apple-touch-icon.png` — 180×180 icon for iOS home-screen shortcuts and bookmarks (iOS ignores SVG favicons). Same "a" tile as `favicon.svg` but square and full-bleed with no rounded corners, because iOS applies its own mask. 32-colour PNG, ~1 KB
 
 ## Accent colour
 
