@@ -15,6 +15,7 @@ To enable deployment on a fresh fork, push to `main` once so the `gh-pages` bran
 ## Structure
 
 - `index.html` — the entire page; content and social links live here
+- `404.html` — custom not-found page; GitHub Pages serves it for any missing URL at any depth, so unlike `index.html` it uses root-absolute paths (`/style.css`, `/favicon.svg`). Marked `noindex`. Styles for its back link (`.home-link`) live in `style.css`
 - `style.css` — all styles; fluid type scale via `font-size` at three breakpoints (default 95%, ≥800px 100%, ≥1400px 115%)
 - Dark mode — a `prefers-color-scheme: dark` block at the end of `style.css` (`#111` background, `#eee` text); icons are inverted with `filter: invert(1)` because SVGs loaded via `<img>` can't inherit `currentColor`
 - `svg/` — social icon SVGs referenced with relative paths as `<img src="svg/*.svg">` (relative so PR previews in subdirectories work) in `index.html`
