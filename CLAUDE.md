@@ -8,15 +8,15 @@ A plain HTML/CSS personal landing page for [andrej.zelnik.sk](https://andrej.zel
 
 ## Deployment
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which uploads the repo root to GitHub Pages. The custom domain is set by `CNAME`. There is no local build command — open `index.html` directly in a browser to preview.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which validates the HTML/CSS and pushes the repo root to the `gh-pages` branch (with `keep_files: true`, so PR previews under `pr-preview/` survive). Pull requests get a preview deployed to `pr-preview/pr-N/` on the same branch. The custom domain is set by `CNAME`. There is no local build command — open `index.html` directly in a browser to preview.
 
-To enable deployment on a fresh fork, go to **Settings → Pages → Source** and select **GitHub Actions**.
+To enable deployment on a fresh fork, push to `main` once so the `gh-pages` branch exists, then go to **Settings → Pages → Source**, select **Deploy from a branch**, and pick `gh-pages` / root.
 
 ## Structure
 
 - `index.html` — the entire page; content and social links live here
 - `style.css` — all styles; fluid type scale via `font-size` at three breakpoints (default 95%, ≥800px 100%, ≥1400px 115%)
-- `svg/` — social icon SVGs referenced as `<img src="/svg/*.svg">` in `index.html`
+- `svg/` — social icon SVGs referenced with relative paths as `<img src="svg/*.svg">` (relative so PR previews in subdirectories work) in `index.html`
 - `favicon.ico`, `favicon-{16,32}x32.png` — favicons; regenerate at [favicon.io](https://favicon.io/favicon-generator/) (settings: text "a", Fugaz One, size 125, white on black rounded)
 
 ## Accent colour

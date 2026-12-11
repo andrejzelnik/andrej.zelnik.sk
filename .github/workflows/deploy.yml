@@ -36,6 +36,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: .
           publish_branch: gh-pages
+          # Keep pr-preview/ directories from open PRs; without this every deploy wipes them.
+          keep_files: true
           exclude_assets: '.github,CLAUDE.md,README.md,.gitignore'
 
   preview:
