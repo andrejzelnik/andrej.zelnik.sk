@@ -92,6 +92,28 @@ h1 {
   border-radius: 4px;
 }
 
+.home-link {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.home-link a {
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.home-link a:hover,
+.home-link a:focus-visible {
+  opacity: 1;
+}
+
+.home-link a:focus-visible {
+  outline: 2px solid #88b04b;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 @media (max-width: 359px) {
   main { padding: 2rem 1rem; }
   .icon-link { padding: 0.6rem; }
