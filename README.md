@@ -14,4 +14,4 @@ To enable on a fresh fork: push to `main` once so the workflow creates the `gh-p
 
 ## Favicons
 
-Regenerate at [favicon.io](https://favicon.io/favicon-generator/): text `a`, Fugaz One, size 125, white `#fff` on black `#000` rounded.
+`favicon.svg` is used by modern browsers; `favicon.ico` is the fallback. Both show a white Fugaz One `a` on a black rounded tile. The `.ico` was made at [favicon.io](https://favicon.io/favicon-generator/): text `a`, Fugaz One, size 125, white `#fff` on black `#000` rounded.
