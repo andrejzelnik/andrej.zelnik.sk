@@ -55,7 +55,7 @@ h1 {
 
 .handle {
   display: block;
-  color: #9b9b9b;
+  color: #767676;
   font-size: 1.2rem;
 }
 
@@ -81,6 +81,18 @@ h1 {
   transition: opacity 0.2s;
 }
 
-.icon-link:hover {
+.icon-link:hover,
+.icon-link:focus-visible {
   opacity: 1;
+}
+
+.icon-link:focus-visible {
+  outline: 2px solid #88b04b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 359px) {
+  main { padding: 2rem 1rem; }
+  .icon-link { padding: 0.6rem; }
 }

@@ -10,7 +10,7 @@ Open `index.html` directly in a browser.
 
 Push to `main` — GitHub Actions deploys to GitHub Pages automatically.
 
-To enable on a fresh fork: **Settings → Pages → Source → GitHub Actions**.
+To enable on a fresh fork: push to `main` once so the workflow creates the `gh-pages` branch, then set **Settings → Pages → Source → Deploy from a branch → `gh-pages` / root**.
 
 ## Favicons
 
