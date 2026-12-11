@@ -1,0 +1,8 @@
+# Repository files that are not part of the website.
+# Read by `rsync --exclude-from` in .github/workflows/deploy.yml (production and PR previews).
+/.git
+/.github
+/.gitignore
+/CLAUDE.md
+/README.md
+/_site

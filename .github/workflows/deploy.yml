@@ -17,6 +17,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # W3C Nu HTML Checker, pinned by version and tarball hash (npm "integrity" field).
       # To upgrade: npm view vnu-jar@<version> dist.integrity, then update both values.
       - name: Validate HTML and CSS
@@ -46,14 +48,39 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: .
-          publish_branch: gh-pages
-          # Keep pr-preview/ directories from open PRs; without this every deploy wipes them.
-          keep_files: true
-          exclude_assets: '.github,CLAUDE.md,README.md,.gitignore'
+      # Mirror the site files onto gh-pages: files deleted from the repo are deleted from the
+      # live site too, while pr-preview/ (open PR previews) is left untouched.
+      - name: Publish to gh-pages
+        run: |
+          site="$RUNNER_TEMP/site"
+          if git fetch --no-tags origin gh-pages; then
+            git worktree add --detach "$site" FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages "$site"
+          fi
+          rsync -a --delete --exclude-from=.github/deploy-exclude.txt \
+            --exclude='/pr-preview/' --exclude='/.nojekyll' ./ "$site/"
+          touch "$site/.nojekyll"
+          # The preview action never deletes CNAME files, so closed PRs leave a folder
+          # holding only CNAME behind. Remove those.
+          for d in "$site"/pr-preview/*/; do
+            if [ -d "$d" ] && [ "$(ls -A "$d")" = "CNAME" ]; then rm -rf "$d"; fi
+          done
+          cd "$site"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages already up to date"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "deploy: ${GITHUB_SHA}"
+          # A PR preview can push to gh-pages at the same time; rebase and retry.
+          for attempt in 1 2 3; do
+            git push origin HEAD:gh-pages && exit 0
+            git fetch --no-tags origin gh-pages && git rebase FETCH_HEAD
+          done
+          exit 1
 
   preview:
     needs: validate
@@ -73,7 +100,11 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Preview only the site files: no repo docs/config, and no CNAME (the preview action
+      # never deletes CNAME files, so they would pile up in pr-preview/).
+      - name: Collect site files
+        run: rsync -a --exclude-from=.github/deploy-exclude.txt --exclude='/CNAME' ./ _site/
       - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
         with:
-          source-dir: .
+          source-dir: _site
           preview-branch: gh-pages
