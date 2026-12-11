@@ -17,8 +17,23 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: pip install html5validator==0.4.2
-      - run: html5validator --root . --also-check-css
+      # W3C Nu HTML Checker, pinned by version and tarball hash (npm "integrity" field).
+      # To upgrade: npm view vnu-jar@<version> dist.integrity, then update both values.
+      - name: Validate HTML and CSS
+        env:
+          VNU_VERSION: 26.12.9
+          VNU_INTEGRITY: sha512-BjuzI1OVT0fJoHRl5isnb1ZujeRuZNUnmLvLBpyL0AiTkEgPOiikm0I3pKrR1xdgbWYJxuZTrrDpBbX4EqffeQ==
+        run: |
+          cd "$RUNNER_TEMP"
+          npm pack "vnu-jar@${VNU_VERSION}" --silent
+          actual="sha512-$(openssl dgst -sha512 -binary "vnu-jar-${VNU_VERSION}.tgz" | base64 -w0)"
+          if [ "$actual" != "$VNU_INTEGRITY" ]; then
+            echo "::error::vnu-jar ${VNU_VERSION} hash mismatch: got ${actual}"
+            exit 1
+          fi
+          tar xzf "vnu-jar-${VNU_VERSION}.tgz"
+          cd "$GITHUB_WORKSPACE"
+          java -jar "$RUNNER_TEMP/package/build/dist/vnu.jar" --errors-only --also-check-css --skip-non-html .
 
   deploy:
     needs: validate
