@@ -8,7 +8,7 @@ A plain HTML/CSS personal landing page for [andrej.zelnik.sk](https://andrej.zel
 
 ## Deployment
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which validates the HTML/CSS and pushes the repo root to the `gh-pages` branch (with `keep_files: true`, so PR previews under `pr-preview/` survive). Pull requests get a preview deployed to `pr-preview/pr-N/` on the same branch. The custom domain is set by `CNAME`. There is no local build command — open `index.html` directly in a browser to preview.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which validates the HTML/CSS and then mirrors the site files onto the `gh-pages` branch with a plain-git step (`rsync --delete`): files deleted from the repo disappear from the live site, while `pr-preview/` is left alone. Pull requests get a preview deployed to `pr-preview/pr-N/` on the same branch (skipped for fork PRs). Repo-only files (`.github/`, `CLAUDE.md`, `README.md`, …) are listed in `.github/deploy-exclude.txt`, which both jobs read; add any new non-site file there. Previews also leave out `CNAME`, because the preview action never deletes CNAME files. The custom domain is set by `CNAME`. There is no local build command — open `index.html` directly in a browser to preview.
 
 CI validates every `.html` and `.css` file with the W3C Nu HTML Checker (`vnu-jar` from npm, pinned by version and hash in `deploy.yml`; Dependabot doesn't update it, so bump it by hand). To run the same check locally (needs Java):
 
