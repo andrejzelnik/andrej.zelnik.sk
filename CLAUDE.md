@@ -21,7 +21,7 @@ To enable deployment on a fresh fork, push to `main` once so the `gh-pages` bran
 
 ## Structure
 
-- `index.html` — the entire page; content and social links live here. The email link's `mailto:` address is written as HTML character references (`&#109;&#97;…`) to hide it from simple scrapers; to change it, re-encode the whole `mailto:…` string (e.g. `python3 -c "print(''.join(f'&#{ord(c)};' for c in 'mailto:new@example.com'))"`)
+- `index.html` — the entire page; content and social links live here. The email link's `mailto:` address is written as HTML character references (`&#109;&#97;…`) to hide it from simple scrapers; to change it, re-encode the whole `mailto:…` string (e.g. `python3 -c "print(''.join(f'&#{ord(c)};' for c in 'mailto:new@example.com'))"`). A schema.org `Person` JSON-LD block in `<head>` repeats the name and social profile URLs for search engines: keep its `sameAs` list in sync with the social links (no email there, so it isn't exposed in plain text). It's a data block, not script, so the CSP needs no `script-src`
 - `404.html` — custom not-found page; GitHub Pages serves it for any missing URL at any depth, so unlike `index.html` it uses root-absolute paths (`/style.css`, `/favicon.svg`). Marked `noindex`. Styles for its back link (`.home-link`) live in `style.css`
 - `style.css` — all styles; fluid type scale via `font-size` at three breakpoints (default 95%, ≥800px 100%, ≥1400px 115%)
 - Dark mode — a `prefers-color-scheme: dark` block at the end of `style.css` (`#111` background, `#eee` text); icons are inverted with `filter: invert(1)` because SVGs loaded via `<img>` can't inherit `currentColor`
