@@ -18,6 +18,7 @@ To enable deployment on a fresh fork, push to `main` once so the `gh-pages` bran
 - `style.css` — all styles; fluid type scale via `font-size` at three breakpoints (default 95%, ≥800px 100%, ≥1400px 115%)
 - Dark mode — a `prefers-color-scheme: dark` block at the end of `style.css` (`#111` background, `#eee` text); icons are inverted with `filter: invert(1)` because SVGs loaded via `<img>` can't inherit `currentColor`
 - `svg/` — social icon SVGs referenced with relative paths as `<img src="svg/*.svg">` (relative so PR previews in subdirectories work) in `index.html`
+- `og.png` — 1200×630 link-preview image referenced by the Open Graph / `twitter:card` tags (absolute URL, so previews always show the production image). It is a screenshot of the heading block scaled up (Inter, `#111` on white, `#88b04b` dot); if the heading, handle or tagline change, re-render it and keep it small (it's a 64-colour PNG, ~10 KB)
 - `favicon.ico`, `favicon-{16,32}x32.png` — favicons; regenerate at [favicon.io](https://favicon.io/favicon-generator/) (settings: text "a", Fugaz One, size 125, white on black rounded)
 
 ## Accent colour
