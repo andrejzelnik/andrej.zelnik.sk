@@ -10,6 +10,13 @@ A plain HTML/CSS personal landing page for [andrej.zelnik.sk](https://andrej.zel
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which validates the HTML/CSS and pushes the repo root to the `gh-pages` branch (with `keep_files: true`, so PR previews under `pr-preview/` survive). Pull requests get a preview deployed to `pr-preview/pr-N/` on the same branch. The custom domain is set by `CNAME`. There is no local build command — open `index.html` directly in a browser to preview.
 
+CI validates every `.html` and `.css` file with the W3C Nu HTML Checker (`vnu-jar` from npm, pinned by version and hash in `deploy.yml`; Dependabot doesn't update it, so bump it by hand). To run the same check locally (needs Java):
+
+```bash
+(cd /tmp && npm pack vnu-jar@26.12.9 --silent && tar xzf vnu-jar-26.12.9.tgz)
+java -jar /tmp/package/build/dist/vnu.jar --errors-only --also-check-css --skip-non-html .
+```
+
 To enable deployment on a fresh fork, push to `main` once so the `gh-pages` branch exists, then go to **Settings → Pages → Source**, select **Deploy from a branch**, and pick `gh-pages` / root.
 
 ## Structure
